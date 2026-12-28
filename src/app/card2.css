@@ -1,0 +1,716 @@
+/* Visually hidden utility (Tailwind is not imported on this route) */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Card 2: Touch-controlled ribbon unthreading & silk panel split */
+.ribbon-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.ribbon-video,
+.ribbon-canvas,
+.ribbon-video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ribbon-video,
+.ribbon-canvas {
+  z-index: 1;
+}
+
+.ribbon-video-poster {
+  z-index: 2;
+}
+
+.jhumka-handle {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: 34%;
+  height: 24%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 9999px;
+}
+
+.jhumka-handle:active {
+  cursor: grabbing;
+}
+
+.jhumka-handle:focus-visible {
+  outline: 2px solid rgba(197, 154, 98, 0.85);
+  outline-offset: 4px;
+}
+
+.silk-split {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.silk-split-left {
+  clip-path: inset(0 50% 0 0);
+}
+
+.silk-split-right {
+  clip-path: inset(0 0 0 50%);
+}
+
+/* Shared 9:16 illustrated section wrapper */
+.c2-bg-section {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #efe2cf;
+}
+
+.c2-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* ── Save the Date: Scratch-to-Reveal ── */
+.c2-std-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26% 10% 22%;
+  text-align: center;
+}
+
+.c2-scratch-frame-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 360 / 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 12px 24px rgba(92, 50, 28, 0.2));
+}
+
+.c2-scratch-ornate-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.c2-scratch-box {
+  position: relative;
+  z-index: 2;
+  width: 84%;
+  height: 77%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid #b88c52;
+  background: #fff9ef;
+}
+
+.c2-scratch-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: radial-gradient(circle at center, #fffdf8 0%, #f7ead7 100%);
+}
+
+.c2-scratch-day {
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #9b6c3e;
+  margin-bottom: 4px;
+}
+
+.c2-scratch-date {
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  font-size: clamp(20px, 5.5vw, 24px);
+  font-weight: 600;
+  color: #6b1d1d;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.c2-scratch-city {
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  font-size: clamp(12px, 3.2vw, 14px);
+  font-weight: 500;
+  color: #744a38;
+  margin-top: 6px;
+}
+
+.c2-scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.55s ease;
+}
+
+.c2-scratch-canvas.is-revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.c2-scratch-btn {
+  margin-top: 18px;
+  background: rgba(255, 248, 236, 0.92);
+  color: #6b1d1d;
+  border: 1px solid #c59a62;
+  border-radius: 9999px;
+  padding: 8px 20px;
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ── Continuous Vertical Champagne-Silk Celebrations ── */
+.c2-celebrations {
+  position: relative;
+  width: 100%;
+  background-color: #ead8c0;
+  background-image: url("/cards/kundan-card2/celebrations-tile.jpg");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: top center;
+  text-align: center;
+  overflow: hidden;
+  padding-bottom: 56px;
+}
+
+.c2-celebrations-top {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  margin-bottom: -128%;
+  pointer-events: none;
+}
+
+.c2-celebrations-top-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 54%, transparent 82%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 54%, transparent 82%);
+}
+
+.c2-events-stream {
+  position: relative;
+  z-index: 2;
+  padding: 0 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.c2-event-block {
+  width: 100%;
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.c2-event-art {
+  width: clamp(200px, 58vw, 270px);
+  margin: 0 auto 18px;
+}
+
+.c2-event-art-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 22px rgba(92, 50, 28, 0.16));
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.c2-event-title {
+  font-family: var(--font-kundan-script), Georgia, serif;
+  font-size: clamp(50px, 13.5vw, 66px);
+  font-weight: 400;
+  line-height: 1.04;
+  color: #6b1d1d;
+  margin: 0 0 12px;
+}
+
+.c2-event-day,
+.c2-event-date,
+.c2-event-time,
+.c2-event-venue {
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  margin: 2px 0;
+  line-height: 1.35;
+}
+
+.c2-event-day {
+  font-size: clamp(16px, 4.3vw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f6338;
+}
+
+.c2-event-date {
+  font-size: clamp(21px, 5.5vw, 26px);
+  font-weight: 600;
+  color: #5c251d;
+  margin-top: 4px;
+}
+
+.c2-event-time {
+  font-size: clamp(18px, 4.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #6b1d1d;
+  margin-top: 4px;
+}
+
+.c2-event-venue {
+  font-size: clamp(14px, 3.8vw, 17px);
+  font-weight: 500;
+  color: #744a38;
+  margin-top: 6px;
+}
+
+.c2-lotus-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 68%;
+  margin: 10px auto;
+  color: #b48549;
+}
+
+.c2-lotus-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180, 133, 73, 0.7), transparent);
+}
+
+.c2-lotus-glyph {
+  font-size: 16px;
+  line-height: 1;
+  color: #a8763e;
+}
+
+/* ── Countdown Overlay (Ornate Cartouche Plaque) ── */
+.c2-countdown-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28% 7% 24%;
+  text-align: center;
+}
+
+.c2-cd-plaque {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  aspect-ratio: 420 / 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 12px 24px rgba(92, 50, 28, 0.18));
+}
+
+.c2-cd-plaque-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.c2-cd-plaque-inner {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.c2-cd-script {
+  font-family: var(--font-kundan-script), Georgia, serif;
+  font-size: clamp(28px, 7.2vw, 34px);
+  color: #6b1d1d;
+  margin: 0 0 6px;
+  line-height: 1.05;
+}
+
+.c2-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+
+.c2-countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.c2-countdown-val {
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 600;
+  color: #6b1d1d;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.c2-countdown-lbl {
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  font-size: clamp(7.5px, 2vw, 9px);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #744a38;
+  margin-top: 5px;
+}
+
+.c2-countdown-note {
+  margin-top: 16px;
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  font-size: clamp(13px, 3.5vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #6b3b2b;
+}
+
+/* ── Our Memories Photo Deck ── */
+.c2-memories-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25% 14% 20%;
+  text-align: center;
+}
+
+.c2-memory-frame {
+  width: 100%;
+  max-width: 260px;
+  padding: 10px 10px 14px;
+  border-radius: 14px;
+  background: #fffaf0;
+  border: 1.5px solid #c59a62;
+  box-shadow: 0 14px 28px rgba(92, 50, 28, 0.18);
+  cursor: pointer;
+}
+
+.c2-memory-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.c2-memory-caption {
+  margin: 10px 0 0;
+  font-family: var(--font-kundan-script), Georgia, serif;
+  font-size: clamp(22px, 5.8vw, 26px);
+  color: #6b1d1d;
+  line-height: 1.15;
+}
+
+.c2-memory-controls {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.c2-memory-nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid #c59a62;
+  background: rgba(255, 249, 238, 0.92);
+  color: #6b1d1d;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c2-memory-counter {
+  font-family: var(--font-kundan-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #744a38;
+}
+
+/* ── Our Memories Slider (Matching Kundan Theme) ── */
+.c2-memories-overlay {
+  padding: 46% 8% 16%;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.c2-slider-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c2-slider-frame-wrap {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c2-slider-viewport {
+  position: relative;
+  width: 82%;
+  height: 84%;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #f6e8d5;
+}
+
+.c2-slider-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  animation: c2FadeIn 0.38s ease;
+}
+
+@keyframes c2FadeIn {
+  from {
+    opacity: 0.35;
+    transform: scale(1.03);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.c2-slider-frame-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 8px 18px rgba(92, 50, 28, 0.22));
+}
+
+.c2-slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(197, 154, 98, 0.75);
+  background: rgba(255, 250, 242, 0.94);
+  color: #6b1d1d;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(92, 50, 28, 0.16);
+}
+
+.c2-slider-arrow-left {
+  left: 2px;
+}
+
+.c2-slider-arrow-right {
+  right: 2px;
+}
+
+.c2-slider-caption {
+  margin: 4px 0 0;
+  font-family: var(--font-kundan-script), Georgia, serif;
+  font-size: clamp(22px, 5.8vw, 27px);
+  color: #6b1d1d;
+  line-height: 1.15;
+}
+
+.c2-slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.c2-slider-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  border: 0;
+  padding: 0;
+  background: rgba(143, 99, 56, 0.35);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.c2-slider-dot.is-active {
+  width: 18px;
+  background: #6b1d1d;
+}
+
+.c2-slider-thumbs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: 88%;
+  margin-top: 4px;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.c2-slider-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.c2-slider-thumb {
+  position: relative;
+  flex: 0 0 54px;
+  aspect-ratio: 4 / 5;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(197, 154, 98, 0.55);
+  background: #fff9ef;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: all 0.22s ease;
+}
+
+.c2-slider-thumb.is-active {
+  opacity: 1;
+  border-color: #6b1d1d;
+  box-shadow: 0 4px 12px rgba(107, 29, 29, 0.22);
+  transform: translateY(-2px);
+}
+
+.c2-slider-thumb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 7px;
+}
+
+/* Soft warm ivory/champagne seam fade between sections so transitions appear merged */
+.c2-bg-section::before,
+.c2-bg-section::after,
+.c2-celebrations::after,
+.second::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 44px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.c2-bg-section::before {
+  top: 0;
+  background: linear-gradient(to bottom,
+      rgba(240, 224, 200, 0.92) 0%,
+      rgba(240, 224, 200, 0.45) 45%,
+      rgba(240, 224, 200, 0) 100%);
+}
+
+.c2-bg-section::after,
+.c2-celebrations::after,
+.second::after {
+  bottom: 0;
+  background: linear-gradient(to top,
+      rgba(240, 224, 200, 0.92) 0%,
+      rgba(240, 224, 200, 0.45) 45%,
+      rgba(240, 224, 200, 0) 100%);
+}
