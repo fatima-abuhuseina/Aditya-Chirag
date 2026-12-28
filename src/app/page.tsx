@@ -711,13 +711,21 @@ export default function KundanCard2Page() {
                   <div>
                     <p className="family-name">Aditya Harpale</p>
                     <p className="family-label">Son of</p>
-                    <p>Late. Milind Harpale</p>
+                    <p>
+                      Late. Milind Harpale
+                      <br />
+                      &amp; Shubhangi Harpale
+                    </p>
                   </div>
                   <em>&amp;</em>
                   <div>
                     <p className="family-name">Chirag Nagpal</p>
                     <p className="family-label">Daughter of</p>
-                    <p>Mr. Krishan Nagpal</p>
+                    <p>
+                      Neeru &amp; Krishan
+                      <br />
+                      Nagpal
+                    </p>
                   </div>
                 </div>
                 <div className="letter-rule">
