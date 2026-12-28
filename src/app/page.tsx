@@ -710,8 +710,8 @@ export default function KundanCard2Page() {
                 <div className="family-row">
                   <div>
                     <p className="family-name">Aditya Harpale</p>
-                    <p className="family-label">Groom</p>
-                    <p>Kurukshetra</p>
+                    <p className="family-label">Son of</p>
+                    <p>Late. Milind Harpale</p>
                   </div>
                   <em>&amp;</em>
                   <div>

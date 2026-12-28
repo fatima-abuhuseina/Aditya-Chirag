@@ -11,6 +11,12 @@
   border: 0 !important;
 }
 
+/* Keep both full names cleanly balanced inside the 2-column invitation letter */
+.family-row > div .family-name {
+  font-size: clamp(19px, 5.2vw, 24px);
+  line-height: 1.12;
+}
+
 /* Card 2: Touch-controlled ribbon unthreading & silk panel split */
 .ribbon-stage {
   position: absolute;
